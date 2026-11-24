@@ -1,0 +1,15 @@
+﻿__pycache__/
+*.py[cod]
+*.pyo
+
+.venv/
+venv/
+
+data/*.db
+logs/*.jsonl
+logs/*.log
+
+.env
+.env.*
+
+.vscode/
