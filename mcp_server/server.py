@@ -1,5 +1,6 @@
 
 from typing import Literal
+
 from mcp.server.mcpserver import MCPServer
 
 from backend.database import (
@@ -7,7 +8,8 @@ from backend.database import (
     cerca_ioc as cerca_ioc_backend,
     recupera_informazioni_risorsa as recupera_informazioni_risorsa_backend,
     analizza_eventi_sicurezza as analizza_eventi_sicurezza_backend,
-    crea_incidente_sicurezza as crea_incidente_sicurezza_backend
+    crea_incidente_sicurezza as crea_incidente_sicurezza_backend,
+    aggiorna_stato_incidente as aggiorna_stato_incidente_backend
 )
 
 
@@ -59,3 +61,22 @@ def crea_incidente_sicurezza(
         gravita,
         codici_segnalazioni
     )
+
+
+@mcp.tool()
+def aggiorna_stato_incidente(
+    codice_incidente: str,
+    nuovo_stato: str,
+    risoluzione: str | None = None
+) -> dict | None:
+    """Aggiorna lo stato di un incidente di sicurezza."""
+
+    return aggiorna_stato_incidente_backend(
+        codice_incidente,
+        nuovo_stato,
+        risoluzione
+    )
+
+
+if __name__ == "__main__":
+    mcp.run()
