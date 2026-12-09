@@ -1,0 +1,23 @@
+
+flowchart LR
+    ACTOR["Analista SOC"]
+
+    subgraph SYSTEM["SOC Assistant - Puntozero S.r.l."]
+        UC1(["Consultare una segnalazione<br/>di sicurezza"])
+        UC2(["Cercare indicatori<br/>di compromissione (IOC)"])
+        UC3(["Recuperare informazioni<br/>su una risorsa"])
+        UC4(["Analizzare eventi<br/>di sicurezza"])
+        UC5(["Creare un incidente<br/>di sicurezza"])
+        UC6(["Aggiornare lo stato<br/>di un incidente"])
+        CONFIRM(["Richiedere conferma<br/>umana"])
+    end
+
+    ACTOR --- UC1
+    ACTOR --- UC2
+    ACTOR --- UC3
+    ACTOR --- UC4
+    ACTOR --- UC5
+    ACTOR --- UC6
+
+    UC5 -.-> CONFIRM
+    UC6 -.-> CONFIRM

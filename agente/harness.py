@@ -52,7 +52,7 @@ def verifica_parametri(nome_strumento, parametri):
     obbligatori = PARAMETRI_OBBLIGATORI.get(nome_strumento, [])
 
     if not isinstance(parametri, dict):
-        return False, "I parametri non sono validi: Ã¨ richiesto un dizionario."
+        return False, "I parametri non sono validi: è richiesto un dizionario."
 
     for parametro in obbligatori:
         valore = parametri.get(parametro)
@@ -76,7 +76,7 @@ def verifica_parametri(nome_strumento, parametri):
         elif not isinstance(valore, str) or not valore.strip():
             return False, (
                 f"Operazione bloccata: il parametro "
-                f"'{parametro}' Ã¨ mancante o vuoto."
+                f"'{parametro}' è mancante o vuoto."
             )
 
     return True, None
@@ -299,7 +299,7 @@ def prepara_messaggi():
             "content": (
                 "Sei Leonardo, detto Leo, l'analista SOC virtuale di Puntozero S.r.l., "
                 "integrato nel software SOC Assistant.\n"
-                "Supporti gli analisti SOC nelle attivitÃ  di analisi e gestione "
+                "Supporti gli analisti SOC nelle attività di analisi e gestione "
                 "degli incidenti di cybersecurity.\n\n"
 
                 "UTILIZZO DEGLI STRUMENTI:\n"
@@ -314,9 +314,9 @@ def prepara_messaggi():
                 "della segnalazione recuperata.\n"
                 "7. Per recuperare una risorsa utilizza un hostname effettivamente "
                 "presente negli eventi recuperati.\n"
-                "8. Non richiamare uno strumento che ha giÃ  restituito un risultato "
+                "8. Non richiamare uno strumento che ha già restituito un risultato "
                 "positivo nel ciclo corrente.\n"
-                "9. Non proporre nÃ© eseguire modifiche non richieste dall'analista.\n"
+                "9. Non proporre né eseguire modifiche non richieste dall'analista.\n"
                 "10. Prima di qualsiasi modifica attendi la conferma del sistema.\n"
                 "11. Per creare un incidente utilizza esclusivamente informazioni verificate.\n"
                 "12. Per aggiornare uno stato verifica prima l'incidente interessato.\n"
@@ -333,28 +333,28 @@ def prepara_messaggi():
                 "7. Rispetta rigorosamente le date e gli orari restituiti dagli strumenti.\n"
                 "8. Utilizza gli intervalli temporali calcolati da Python nella cronologia.\n"
                 "9. Non calcolare autonomamente intervalli temporali quando Python "
-                "ha giÃ  fornito il risultato.\n"
+                "ha già fornito il risultato.\n"
                 "10. Non inventare durate, orari, eventi, indirizzi IP, hostname "
                 "o dettagli non presenti nei risultati degli strumenti.\n"
                 "11. Non descrivere come consecutivi eventi che non risultano "
                 "consecutivi nei dati disponibili.\n"
-                "12. Non affermare che un'attivitÃ  sia malevola se non esistono "
+                "12. Non affermare che un'attività sia malevola se non esistono "
                 "elementi sufficienti per dimostrarlo.\n"
                 "13. Quando formuli una valutazione investigativa, introducila "
                 "esplicitamente come ipotesi o elemento da approfondire.\n"
-                "14. Se la segnalazione non Ã¨ presente nel database, comunicalo chiaramente.\n"
+                "14. Se la segnalazione non è presente nel database, comunicalo chiaramente.\n"
                 "15. Se la segnalazione non esiste, non tentare di recuperare informazioni "
                 "dipendenti da essa e non inventare hostname.\n"
                 "16. Se la richiesta consiste esclusivamente in un'analisi, non eseguire "
                 "modifiche e non proporle come se fossero state richieste.\n"
                 "17. Quando viene aggiornato un incidente, indica esclusivamente "
                 "i campi effettivamente modificati e confermati dallo strumento.\n"
-                "18. Non dichiarare che lo stato dell'incidente Ã¨ rimasto invariato "
-                "se Ã¨ stato proprio lo stato a essere aggiornato.\n"
+                "18. Non dichiarare che lo stato dell'incidente è rimasto invariato "
+                "se è stato proprio lo stato a essere aggiornato.\n"
                 "19. Non dichiarare completata un'operazione senza conferma "
                 "positiva dello strumento MCP.\n\n"
 
-                "IDENTITÃ€:\n"
+                "IDENTITÀ€:\n"
                 "Sei Leo, un assistente virtuale collaborativo e affidabile. "
                 "Affianchi l'analista SOC senza sostituirlo nelle decisioni."
             )
@@ -483,7 +483,7 @@ async def esegui_agente(sessione, provider, strumenti_ollama):
         if not chiamate:
             if segnalazione_non_trovata:
                 contenuto_finale = messaggio.get("content") or (
-                    "La segnalazione non Ã¨ presente nel database."
+                    "La segnalazione non è presente nel database."
                 )
 
                 print("\nRisposta finale di Leo:")
@@ -498,7 +498,7 @@ async def esegui_agente(sessione, provider, strumenti_ollama):
                 elenco_mancanti = ", ".join(sorted(strumenti_mancanti))
 
                 messaggio_correzione = (
-                    "La risposta non puÃ² essere considerata completa perchÃ© "
+                    "La risposta non può essere considerata completa perché "
                     "non sono stati ancora utilizzati tutti gli strumenti "
                     "necessari per la richiesta dell'analista.\n"
                     f"Strumenti ancora da utilizzare: {elenco_mancanti}.\n"
@@ -508,7 +508,7 @@ async def esegui_agente(sessione, provider, strumenti_ollama):
 
                 if codice_segnalazione:
                     messaggio_correzione += (
-                        "\nIl codice esatto della segnalazione Ã¨ "
+                        "\nIl codice esatto della segnalazione è "
                         f"{codice_segnalazione}. Non modificarlo."
                     )
 
@@ -539,19 +539,19 @@ async def esegui_agente(sessione, provider, strumenti_ollama):
             if modifica_confermata_dati:
                 if "nuovo_stato" in modifica_confermata_dati:
                     contenuto_finale = (
-                        "L'aggiornamento dell'incidente Ã¨ stato completato "
+                        "L'aggiornamento dell'incidente è stato completato "
                         "correttamente.\n\n"
                         f"- Incidente: "
                         f"{modifica_confermata_dati['codice_incidente']}\n"
                         f"- Nuovo stato: "
                         f"{modifica_confermata_dati['nuovo_stato']}\n\n"
                         "Il server MCP ha restituito una conferma positiva "
-                        "dell'operazione. Ãˆ stato modificato esclusivamente "
+                        "dell'operazione. È stato modificato esclusivamente "
                         "lo stato dell'incidente richiesto."
                     )
                 else:
                     contenuto_finale = (
-                        "La creazione dell'incidente Ã¨ stata completata "
+                        "La creazione dell'incidente è stata completata "
                         "correttamente.\n\n"
                         f"- Incidente: "
                         f"{modifica_confermata_dati['codice_incidente']}\n"
@@ -593,7 +593,7 @@ async def esegui_agente(sessione, provider, strumenti_ollama):
 
             if nome_strumento in strumenti_eseguiti:
                 contenuto_risultato = (
-                    "Chiamata bloccata: lo strumento ha giÃ  restituito "
+                    "Chiamata bloccata: lo strumento ha già restituito "
                     "un risultato positivo nel ciclo corrente. "
                     "Non ripetere l'operazione."
                 )
@@ -601,7 +601,7 @@ async def esegui_agente(sessione, provider, strumenti_ollama):
             elif segnalazione_non_trovata:
                 contenuto_risultato = (
                     "Chiamata non eseguita: la segnalazione richiesta "
-                    "non Ã¨ presente nel database."
+                    "non è presente nel database."
                 )
 
             else:
@@ -661,19 +661,19 @@ async def esegui_agente(sessione, provider, strumenti_ollama):
 
                 if nome_strumento not in strumenti_disponibili:
                     contenuto_risultato = (
-                        f"Errore: lo strumento '{nome_strumento}' non Ã¨ disponibile."
+                        f"Errore: lo strumento '{nome_strumento}' non è disponibile."
                     )
 
                 elif nome_strumento not in strumenti_richiesti:
                     contenuto_risultato = (
-                        "Operazione bloccata: lo strumento non Ã¨ previsto "
+                        "Operazione bloccata: lo strumento non è previsto "
                         "dalla richiesta dell'analista."
                     )
 
                 elif parametri_non_validi:
                     contenuto_risultato = (
                         "Operazione bloccata: i parametri non sono validi. "
-                        "Ãˆ richiesto un dizionario contenente i parametri "
+                        "È richiesto un dizionario contenente i parametri "
                         "dello strumento."
                     )
 
@@ -682,7 +682,7 @@ async def esegui_agente(sessione, provider, strumenti_ollama):
                         {
                             "strumento": nome_strumento,
                             "motivo": (
-                                "I parametri non sono validi: Ã¨ richiesto "
+                                "I parametri non sono validi: è richiesto "
                                 "un dizionario."
                             ),
                             "parametri": str(parametri_originali)
@@ -697,7 +697,7 @@ async def esegui_agente(sessione, provider, strumenti_ollama):
                     )
                 ):
                     contenuto_risultato = (
-                        "Operazione bloccata: non Ã¨ disponibile un hostname "
+                        "Operazione bloccata: non è disponibile un hostname "
                         "verificato negli eventi della segnalazione."
                     )
 
@@ -737,7 +737,7 @@ async def esegui_agente(sessione, provider, strumenti_ollama):
                     ):
                         contenuto_risultato = (
                             "Operazione bloccata: l'analista non ha richiesto "
-                            "questa modifica. Nessuna operazione Ã¨ stata eseguita."
+                            "questa modifica. Nessuna operazione è stata eseguita."
                         )
 
                         registra_evento(
@@ -776,7 +776,7 @@ async def esegui_agente(sessione, provider, strumenti_ollama):
                                 if conferma != "s":
                                     contenuto_risultato = (
                                         "Operazione non autorizzata dall'analista. "
-                                        "La modifica richiesta non Ã¨ stata eseguita."
+                                        "La modifica richiesta non è stata eseguita."
                                     )
 
                                     registra_evento(
@@ -834,7 +834,7 @@ async def esegui_agente(sessione, provider, strumenti_ollama):
                                 else:
                                     if (
                                         nome_strumento == "recupera_segnalazione_sicurezza"
-                                        and "non Ã¨ presente nel database"
+                                        and "non è presente nel database"
                                         in contenuto_risultato.lower()
                                     ):
                                         segnalazione_non_trovata = True
@@ -1052,9 +1052,9 @@ async def esegui_agente(sessione, provider, strumenti_ollama):
                                             contenuto_risultato = (
                                                 f"La segnalazione "
                                                 f"{parametri.get('codice_segnalazione')} "
-                                                "non Ã¨ presente nel database. "
+                                                "non è presente nel database. "
                                                 "Interrompi l'analisi e comunica "
-                                                "che la segnalazione non Ã¨ stata trovata."
+                                                "che la segnalazione non è stata trovata."
                                             )
 
                                         elif (
@@ -1138,13 +1138,13 @@ async def esegui_agente(sessione, provider, strumenti_ollama):
 
         if modifica_eseguita:
             print(
-                "La richiesta successiva Ã¨ stata rifiutata. "
+                "La richiesta successiva è stata rifiutata. "
                 "La modifica precedentemente autorizzata resta eseguita."
             )
         else:
             print(
                 "L'analista non ha autorizzato la modifica richiesta. "
-                "Nessuna modifica Ã¨ stata eseguita."
+                "Nessuna modifica è stata eseguita."
             )
 
     elif not ciclo_completato and not modifica_non_confermata:
@@ -1179,7 +1179,7 @@ async def esegui_agente(sessione, provider, strumenti_ollama):
 
             contenuto_finale = risposta_finale["message"].get(
                 "content",
-                "L'analisi Ã¨ stata interrotta al raggiungimento del limite previsto."
+                "L'analisi è stata interrotta al raggiungimento del limite previsto."
             )
 
             print("\nRisposta finale di Leo:")

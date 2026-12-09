@@ -1,0 +1,16 @@
+
+classDiagram
+    class LLMProvider {
+        <<abstract>>
+        +chat(messaggi, strumenti)* dict
+    }
+
+    class OllamaProvider {
+        +modello: str
+        +client: httpx.Client
+        +OllamaProvider(modello, indirizzo, timeout)
+        +chat(messaggi, strumenti) dict
+        +close()
+    }
+
+    LLMProvider <|-- OllamaProvider

@@ -1,0 +1,75 @@
+
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1050" viewBox="0 0 1200 1050">
+  <defs>
+    <style>
+      .title { font: bold 30px Arial; fill: #172b4d; }
+      .subtitle { font: 17px Arial; fill: #526579; }
+      .heading { font: bold 19px Arial; fill: #172b4d; }
+      .label { font: bold 17px Arial; fill: #172b4d; }
+      .small { font: 14px Arial; fill: #40536b; }
+      .line { stroke: #526579; stroke-width: 2.5; fill: none; }
+      .dashed { stroke: #d69a35; stroke-width: 2.5; stroke-dasharray: 8 6; fill: none; }
+      .box { stroke-width: 2; rx: 14; }
+      .usecase { stroke-width: 2; }
+    </style>
+  </defs>
+
+  <rect width="1200" height="1050" fill="#f7f9fc"/>
+
+  <text x="600" y="48" text-anchor="middle" class="title">Casi d'uso SOC Assistant</text>
+  <text x="600" y="78" text-anchor="middle" class="subtitle">Puntozero S.r.l.</text>
+
+  <!-- Attore -->
+  <circle cx="130" cy="475" r="24" fill="#dceafe" stroke="#4785c5" stroke-width="2.5"/>
+  <path d="M130 499 V570 M90 530 H170 M130 570 L95 615 M130 570 L165 615"
+        stroke="#4785c5" stroke-width="4" fill="none" stroke-linecap="round"/>
+  <text x="130" y="655" text-anchor="middle" class="label">Analista SOC</text>
+
+  <!-- Confine del sistema -->
+  <rect x="245" y="115" width="900" height="810" class="box" fill="#ffffff" stroke="#71859b"/>
+  <text x="695" y="153" text-anchor="middle" class="heading">SOC Assistant (Leo)</text>
+
+  <!-- Associazioni dell'attore -->
+  <path d="M170 530 H270 V260 H345" class="line"/>
+  <path d="M170 530 H280 V380 H345" class="line"/>
+  <path d="M170 530 H290 V500 H345" class="line"/>
+  <path d="M170 530 H300 V620 H345" class="line"/>
+  <path d="M170 530 H310 V740 H345" class="line"/>
+  <path d="M170 530 H320 V860 H345" class="line"/>
+
+  <!-- Casi d'uso di consultazione -->
+  <ellipse cx="570" cy="260" rx="225" ry="43" fill="#dceafe" stroke="#4785c5" class="usecase"/>
+  <text x="570" y="255" text-anchor="middle" class="label">Consultare una segnalazione</text>
+  <text x="570" y="276" text-anchor="middle" class="small">di sicurezza</text>
+
+  <ellipse cx="570" cy="380" rx="225" ry="43" fill="#dceafe" stroke="#4785c5" class="usecase"/>
+  <text x="570" y="375" text-anchor="middle" class="label">Cercare indicatori di</text>
+  <text x="570" y="396" text-anchor="middle" class="small">compromissione (IOC)</text>
+
+  <ellipse cx="570" cy="500" rx="225" ry="43" fill="#dceafe" stroke="#4785c5" class="usecase"/>
+  <text x="570" y="495" text-anchor="middle" class="label">Recuperare informazioni</text>
+  <text x="570" y="516" text-anchor="middle" class="small">su una risorsa</text>
+
+  <ellipse cx="570" cy="620" rx="225" ry="43" fill="#dceafe" stroke="#4785c5" class="usecase"/>
+  <text x="570" y="615" text-anchor="middle" class="label">Analizzare eventi</text>
+  <text x="570" y="636" text-anchor="middle" class="small">di sicurezza</text>
+
+  <!-- Casi d'uso di scrittura -->
+  <ellipse cx="570" cy="740" rx="225" ry="43" fill="#d9f3e7" stroke="#32966b" class="usecase"/>
+  <text x="570" y="735" text-anchor="middle" class="label">Creare un incidente</text>
+  <text x="570" y="756" text-anchor="middle" class="small">di sicurezza</text>
+
+  <ellipse cx="570" cy="860" rx="225" ry="43" fill="#d9f3e7" stroke="#32966b" class="usecase"/>
+  <text x="570" y="855" text-anchor="middle" class="label">Aggiornare lo stato</text>
+  <text x="570" y="876" text-anchor="middle" class="small">di un incidente</text>
+
+  <!-- Conferma umana -->
+  <rect x="850" y="680" width="245" height="125" class="box" fill="#fff0d5" stroke="#d69a35"/>
+  <text x="972" y="720" text-anchor="middle" class="label">Conferma umana</text>
+  <text x="972" y="750" text-anchor="middle" class="small">Prima di eseguire</text>
+  <text x="972" y="773" text-anchor="middle" class="small">le operazioni di scrittura</text>
+
+  <!-- Collegamenti alle conferme -->
+  <path d="M795 740 H850" class="dashed"/>
+  <path d="M795 860 H820 V805 H850" class="dashed"/>
+</svg>

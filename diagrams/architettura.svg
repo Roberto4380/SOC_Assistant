@@ -1,0 +1,71 @@
+
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1050" viewBox="0 0 1200 1050">
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L9,3 z" fill="#526579"/>
+    </marker>
+    <style>
+      .title { font: bold 30px Arial; fill: #172b4d; }
+      .subtitle { font: 17px Arial; fill: #526579; }
+      .heading { font: bold 19px Arial; fill: #172b4d; }
+      .label { font: bold 17px Arial; fill: #172b4d; }
+      .small { font: 14px Arial; fill: #40536b; }
+      .arrow { stroke: #526579; stroke-width: 2.5; fill: none; marker-end: url(#arrow); }
+      .box { stroke-width: 2; rx: 14; }
+    </style>
+  </defs>
+
+  <rect width="1200" height="1050" fill="#f7f9fc"/>
+  <text x="600" y="48" text-anchor="middle" class="title">Architettura generale SOC Assistant</text>
+  <text x="600" y="78" text-anchor="middle" class="subtitle">Puntozero S.r.l.</text>
+
+  <rect x="390" y="110" width="420" height="75" class="box" fill="#dceafe" stroke="#4785c5"/>
+  <text x="600" y="141" text-anchor="middle" class="label">Analista SOC</text>
+  <text x="600" y="165" text-anchor="middle" class="small">Richieste operative</text>
+
+  <path d="M600 185 V225" class="arrow"/>
+
+  <rect x="330" y="225" width="540" height="115" class="box" fill="#d9f3e7" stroke="#32966b"/>
+  <text x="600" y="260" text-anchor="middle" class="heading">Agent Harness – Leo</text>
+  <text x="600" y="288" text-anchor="middle" class="small">Coordina gli strumenti</text>
+  <text x="600" y="312" text-anchor="middle" class="small">di controllo delle operazioni con necessaria richiesta di conferma umana</text>
+
+  <path d="M430 340 V385" class="arrow"/>
+  <path d="M770 340 V385" class="arrow"/>
+
+  <rect x="255" y="385" width="350" height="100" class="box" fill="#eee5ff" stroke="#9065c5"/>
+  <text x="430" y="420" text-anchor="middle" class="label">OllamaProvider</text>
+  <text x="430" y="448" text-anchor="middle" class="small">Comunicazione HTTP con il modello</text>
+
+  <rect x="655" y="385" width="350" height="100" class="box" fill="#dceafe" stroke="#4785c5"/>
+  <text x="830" y="420" text-anchor="middle" class="label">Client MCP</text>
+  <text x="830" y="448" text-anchor="middle" class="small">Comunicazione con il server tramite STDIO</text>
+
+  <path d="M430 485 V525" class="arrow"/>
+  <path d="M830 485 V525" class="arrow"/>
+
+  <rect x="255" y="525" width="350" height="90" class="box" fill="#eee5ff" stroke="#9065c5"/>
+  <text x="430" y="562" text-anchor="middle" class="label">Ollama</text>
+  <text x="430" y="590" text-anchor="middle" class="small">Modello linguistico Qwen 2.5 3B</text>
+
+  <rect x="655" y="525" width="350" height="90" class="box" fill="#dceafe" stroke="#4785c5"/>
+  <text x="830" y="562" text-anchor="middle" class="label">Server MCP</text>
+  <text x="830" y="590" text-anchor="middle" class="small">Espone i sei strumenti MCP</text>
+
+  <path d="M830 615 V660" class="arrow"/>
+
+  <rect x="655" y="660" width="350" height="90" class="box" fill="#dceafe" stroke="#4785c5"/>
+  <text x="830" y="697" text-anchor="middle" class="label">Backend – database.py</text>
+  <text x="830" y="725" text-anchor="middle" class="small">Funzioni applicative e accesso ai dati</text>
+
+  <path d="M830 750 V795" class="arrow"/>
+
+  <rect x="655" y="795" width="350" height="95" class="box" fill="#fff0d5" stroke="#d69a35"/>
+  <text x="830" y="832" text-anchor="middle" class="label">Database SQLite</text>
+  <text x="830" y="860" text-anchor="middle" class="small">Segnalazioni, IOC, risorse, eventi e incidenti</text>
+
+  <rect x="255" y="680" width="350" height="100" class="box" fill="#e7edf3" stroke="#71859b"/>
+  <text x="430" y="718" text-anchor="middle" class="label">Logger JSONL</text>
+  <text x="430" y="746" text-anchor="middle" class="small">Registrazione delle attività e dei token</text>
+  <path d="M330 340 H190 V730 H255" class="arrow"/>
+</svg>

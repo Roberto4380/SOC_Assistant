@@ -1,0 +1,83 @@
+
+erDiagram
+    security_alert o|--o{ eventi_sicurezza : genera
+    assets o|--o{ eventi_sicurezza : riguarda
+
+    security_alert ||--o{ alert_assets : associa
+    assets ||--o{ alert_assets : collegata
+
+    security_alert ||--o{ alert_indicatori_compromissione : contiene
+    indicatori_compromissione ||--o{ alert_indicatori_compromissione : identificato
+
+    incidenti_sicurezza ||--o{ alert_incidenti : collega
+    security_alert ||--o{ alert_incidenti : confluisce
+
+    security_alert {
+        INTEGER id PK
+        TEXT alert_code UK
+        TEXT title
+        TEXT description
+        TEXT severity
+        TEXT status
+        TEXT source
+        TEXT created_at
+        TEXT updated_at
+    }
+
+    assets {
+        INTEGER id PK
+        TEXT hostname UK
+        TEXT ip_address
+        TEXT operating_system
+        TEXT criticality
+        TEXT environment
+        TEXT created_at
+    }
+
+    indicatori_compromissione {
+        INTEGER id PK
+        TEXT ioc_type
+        TEXT ioc_value UK
+        TEXT reputation
+        TEXT description
+        TEXT source
+        TEXT first_seen
+        TEXT last_seen
+    }
+
+    eventi_sicurezza {
+        INTEGER id PK
+        INTEGER alert_id FK
+        INTEGER asset_id FK
+        TEXT event_type
+        TEXT source
+        TEXT event_time
+        TEXT details
+    }
+
+    incidenti_sicurezza {
+        INTEGER id PK
+        TEXT incident_code UK
+        TEXT title
+        TEXT description
+        TEXT severity
+        TEXT status
+        TEXT resolution
+        TEXT created_at
+        TEXT updated_at
+    }
+
+    alert_assets {
+        INTEGER alert_id PK, FK
+        INTEGER asset_id PK, FK
+    }
+
+    alert_indicatori_compromissione {
+        INTEGER alert_id PK, FK
+        INTEGER ioc_id PK, FK
+    }
+
+    alert_incidenti {
+        INTEGER incident_id PK, FK
+        INTEGER alert_id PK, FK
+    }

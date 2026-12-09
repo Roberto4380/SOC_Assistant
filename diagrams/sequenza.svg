@@ -1,0 +1,152 @@
+
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="1450" viewBox="0 0 1500 1450">
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L9,3 z" fill="#526579"/>
+    </marker>
+    <marker id="return" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L9,3 z" fill="#9065c5"/>
+    </marker>
+    <style>
+      .title { font: bold 30px Arial; fill: #172b4d; }
+      .subtitle { font: 17px Arial; fill: #526579; }
+      .heading { font: bold 19px Arial; fill: #172b4d; }
+      .label { font: bold 17px Arial; fill: #172b4d; }
+      .small { font: 14px Arial; fill: #40536b; }
+      .arrow { stroke: #526579; stroke-width: 2.5; fill: none; marker-end: url(#arrow); }
+      .response { stroke: #9065c5; stroke-width: 2.5; stroke-dasharray: 7 5; fill: none; marker-end: url(#return); }
+      .lifeline { stroke: #a7b5c4; stroke-width: 1.5; stroke-dasharray: 7 6; }
+      .box { stroke-width: 2; rx: 14; }
+    </style>
+  </defs>
+
+  <rect width="1500" height="1450" fill="#f7f9fc"/>
+
+  <text x="750" y="48" text-anchor="middle" class="title">Diagramma di sequenza – SOC Assistant</text>
+  <text x="750" y="78" text-anchor="middle" class="subtitle">Puntozero S.r.l.</text>
+
+  <!-- Partecipanti -->
+  <rect x="25" y="115" width="130" height="65" class="box" fill="#dceafe" stroke="#4785c5"/>
+  <text x="90" y="143" text-anchor="middle" class="label">Analista</text>
+  <text x="90" y="164" text-anchor="middle" class="label">SOC</text>
+
+  <rect x="185" y="115" width="145" height="65" class="box" fill="#d9f3e7" stroke="#32966b"/>
+  <text x="257" y="143" text-anchor="middle" class="label">Agent Harness</text>
+  <text x="257" y="164" text-anchor="middle" class="label">Leo</text>
+
+  <rect x="365" y="115" width="135" height="65" class="box" fill="#eee5ff" stroke="#9065c5"/>
+  <text x="432" y="153" text-anchor="middle" class="label">OllamaProvider</text>
+
+  <rect x="535" y="115" width="145" height="65" class="box" fill="#eee5ff" stroke="#9065c5"/>
+  <text x="607" y="143" text-anchor="middle" class="label">Ollama</text>
+  <text x="607" y="164" text-anchor="middle" class="label">Qwen 2.5 3B</text>
+
+  <rect x="715" y="115" width="125" height="65" class="box" fill="#dceafe" stroke="#4785c5"/>
+  <text x="777" y="143" text-anchor="middle" class="label">Client</text>
+  <text x="777" y="164" text-anchor="middle" class="label">MCP</text>
+
+  <rect x="875" y="115" width="125" height="65" class="box" fill="#dceafe" stroke="#4785c5"/>
+  <text x="937" y="143" text-anchor="middle" class="label">Server</text>
+  <text x="937" y="164" text-anchor="middle" class="label">MCP</text>
+
+  <rect x="1035" y="115" width="125" height="65" class="box" fill="#dceafe" stroke="#4785c5"/>
+  <text x="1097" y="153" text-anchor="middle" class="label">Backend</text>
+
+  <rect x="1195" y="115" width="135" height="65" class="box" fill="#fff0d5" stroke="#d69a35"/>
+  <text x="1262" y="143" text-anchor="middle" class="label">Database</text>
+  <text x="1262" y="164" text-anchor="middle" class="label">SQLite</text>
+
+  <rect x="1360" y="115" width="120" height="65" class="box" fill="#e7edf3" stroke="#71859b"/>
+  <text x="1420" y="153" text-anchor="middle" class="label">Logger</text>
+
+  <!-- Linee di vita -->
+  <path d="M90 180 V1370 M257 180 V1370 M432 180 V1370 M607 180 V1370 M777 180 V1370 M937 180 V1370 M1097 180 V1370 M1262 180 V1370 M1420 180 V1370" class="lifeline"/>
+
+  <!-- Fase 1: richiesta e inizializzazione -->
+  <text x="35" y="215" class="heading">1. Avvio dell'attività</text>
+
+  <path d="M90 245 H257" class="arrow"/>
+  <text x="174" y="235" text-anchor="middle" class="small">Invia richiesta</text>
+
+  <path d="M257 285 H1420" class="arrow"/>
+  <text x="840" y="275" text-anchor="middle" class="small">Registra avvio attività</text>
+
+  <path d="M257 325 H432" class="arrow"/>
+  <text x="345" y="315" text-anchor="middle" class="small">Messaggi e strumenti</text>
+
+  <path d="M432 365 H607" class="arrow"/>
+  <text x="520" y="355" text-anchor="middle" class="small">Richiesta HTTP /api/chat</text>
+
+  <path d="M607 405 H432" class="response"/>
+  <text x="520" y="395" text-anchor="middle" class="small">Risposta del modello</text>
+
+  <path d="M432 445 H257" class="response"/>
+  <text x="345" y="435" text-anchor="middle" class="small">Risposta e token</text>
+
+  <!-- Fase 2: verifica e autorizzazione -->
+  <text x="35" y="490" class="heading">2. Verifica e autorizzazione</text>
+
+  <rect x="185" y="510" width="1135" height="180" rx="14" fill="#fff8e9" stroke="#d69a35" stroke-width="2"/>
+  <text x="205" y="540" class="label">Controllo delle operazioni</text>
+
+  <path d="M257 575 H90" class="arrow"/>
+  <text x="174" y="565" text-anchor="middle" class="small">Richiede conferma</text>
+
+  <path d="M90 625 H257" class="response"/>
+  <text x="174" y="615" text-anchor="middle" class="small">Autorizza / rifiuta</text>
+
+  <text x="285" y="670" class="small">La conferma umana è richiesta prima delle operazioni di scrittura</text>
+
+  <!-- Fase 3: esecuzione MCP -->
+  <text x="35" y="735" class="heading">3. Esecuzione degli strumenti MCP</text>
+
+  <rect x="185" y="755" width="1135" height="380" rx="14" fill="#f0f6ff" stroke="#4785c5" stroke-width="2"/>
+  <text x="205" y="785" class="label">Ciclo di esecuzione dello strumento</text>
+
+  <path d="M257 825 H777" class="arrow"/>
+  <text x="515" y="815" text-anchor="middle" class="small">Inoltra chiamata MCP</text>
+
+  <path d="M777 865 H937" class="arrow"/>
+  <text x="857" y="855" text-anchor="middle" class="small">Richiesta tramite STDIO</text>
+
+  <path d="M937 905 H1097" class="arrow"/>
+  <text x="1017" y="895" text-anchor="middle" class="small">Esegue funzione applicativa</text>
+
+  <path d="M1097 945 H1262" class="arrow"/>
+  <text x="1179" y="935" text-anchor="middle" class="small">Query / modifica</text>
+
+  <path d="M1262 985 H1097" class="response"/>
+  <text x="1179" y="975" text-anchor="middle" class="small">Restituisce dati</text>
+
+  <path d="M1097 1025 H937" class="response"/>
+  <text x="1017" y="1015" text-anchor="middle" class="small">Restituisce esito</text>
+
+  <path d="M937 1065 H777" class="response"/>
+  <text x="857" y="1055" text-anchor="middle" class="small">Risultato MCP</text>
+
+  <path d="M777 1105 H257" class="response"/>
+  <text x="515" y="1095" text-anchor="middle" class="small">Risultato dello strumento</text>
+
+  <!-- Fase 4: prosecuzione e risposta -->
+  <text x="35" y="1180" class="heading">4. Elaborazione e conclusione</text>
+
+  <path d="M257 1210 H1420" class="arrow"/>
+  <text x="840" y="1200" text-anchor="middle" class="small">Registra esecuzione</text>
+
+  <path d="M257 1250 H432" class="arrow"/>
+  <text x="345" y="1240" text-anchor="middle" class="small">Invia risultato al modello</text>
+
+  <path d="M432 1290 H607" class="arrow"/>
+  <text x="520" y="1280" text-anchor="middle" class="small">Nuova richiesta HTTP</text>
+
+  <path d="M607 1330 H432" class="response"/>
+  <text x="520" y="1320" text-anchor="middle" class="small">Risposta successiva</text>
+
+  <path d="M432 1370 H257" class="response"/>
+  <text x="345" y="1360" text-anchor="middle" class="small">Risposta e token</text>
+
+  <path d="M257 1405 H90" class="response"/>
+  <text x="174" y="1395" text-anchor="middle" class="small">Risultato finale</text>
+
+  <text x="750" y="1435" text-anchor="middle" class="small">Le interazioni possono ripetersi fino al completamento o al limite di iterazioni</text>
+</svg>

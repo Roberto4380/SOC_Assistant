@@ -1,0 +1,68 @@
+
+sequenceDiagram
+    autonumber
+
+    actor SOC as Analista SOC
+    participant H as Agent Harness - Leo
+    participant P as OllamaProvider
+    participant L as Ollama - Qwen 2.5 3B
+    participant C as Client MCP
+    participant S as Server MCP
+    participant B as Backend
+    participant DB as Database SQLite
+    participant LOG as Logger JSONL
+
+    SOC->>H: Invia una richiesta
+    H->>LOG: Registra avvio attività
+    H->>P: Invia messaggi e strumenti disponibili
+    P->>L: Richiesta HTTP /api/chat
+    L-->>P: Risposta del modello
+    P-->>H: Restituisce risposta e token
+
+    loop Fino al completamento o al limite di iterazioni
+        alt Il modello richiede uno strumento
+            H->>H: Verifica parametri e autorizzazioni
+
+            alt Parametri non validi
+                H->>LOG: Registra chiamata bloccata
+                H-->>H: Gestisce l'errore
+            else Operazione di scrittura
+                H->>SOC: Richiede conferma
+                alt Conferma rifiutata
+                    SOC-->>H: Rifiuta operazione
+                    H->>LOG: Registra operazione non autorizzata
+                else Conferma accordata
+                    SOC-->>H: Autorizza operazione
+                    H->>C: Inoltra chiamata MCP
+                    C->>S: Richiesta tramite STDIO
+                    S->>B: Esegue funzione applicativa
+                    B->>DB: Esegue operazione sul database
+                    DB-->>B: Restituisce risultato
+                    B-->>S: Restituisce esito
+                    S-->>C: Risultato dello strumento
+                    C-->>H: Restituisce risultato
+                    H->>LOG: Registra esecuzione
+                end
+            else Operazione di consultazione
+                H->>C: Inoltra chiamata MCP
+                C->>S: Richiesta tramite STDIO
+                S->>B: Esegue funzione applicativa
+                B->>DB: Esegue query
+                DB-->>B: Restituisce dati
+                B-->>S: Restituisce risultato
+                S-->>C: Risultato dello strumento
+                C-->>H: Restituisce risultato
+                H->>LOG: Registra esecuzione
+            end
+
+            H->>P: Invia risultato dello strumento
+            P->>L: Nuova richiesta HTTP /api/chat
+            L-->>P: Risposta successiva del modello
+            P-->>H: Restituisce risposta e token
+        else Nessun altro strumento richiesto
+            H->>H: Prepara risposta finale
+        end
+    end
+
+    H-->>SOC: Comunica il risultato dell'analisi
+    H->>LOG: Registra conclusione attività

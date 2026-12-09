@@ -1,0 +1,37 @@
+
+flowchart TB
+    TITLE["Architettura generale SOC Assistant<br/>Puntozero S.r.l."]
+    SOC["Analista SOC<br/>Richieste operative"]
+
+    subgraph AGENT["Livello agente"]
+        HARNESS["Agent Harness - Leo<br/>Coordina gli strumenti<br/>di controllo delle operazioni con necessaria richiesta di conferma umana"]
+        PROVIDER["OllamaProvider"]
+        LOGGER["Logger JSONL<br/>Registrazione delle attività e dei token"]
+    end
+
+    subgraph AI["Modello linguistico"]
+        OLLAMA["Ollama<br/>Modello linguistico Qwen 2.5 3B"]
+    end
+
+    subgraph MCP["Livello MCP"]
+        CLIENT["Client MCP<br/>Comunicazione con il server tramite STDIO"]
+        SERVER["Server MCP<br/>Espone i sei strumenti MCP"]
+    end
+
+    subgraph BACKEND["Livello applicativo"]
+        DB_LOGIC["Backend - database.py<br/>Funzioni applicative e accesso ai dati"]
+        SQLITE[("Database SQLite<br/>Segnalazioni, IOC, risorse, eventi e incidenti")]
+    end
+
+    TITLE ~~~ SOC
+    SOC --> HARNESS
+
+    HARNESS --> PROVIDER
+    PROVIDER --> OLLAMA
+
+    HARNESS --> CLIENT
+    CLIENT --> SERVER
+    SERVER --> DB_LOGIC
+    DB_LOGIC --> SQLITE
+
+    HARNESS --> LOGGER

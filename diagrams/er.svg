@@ -1,0 +1,172 @@
+
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1320" viewBox="0 0 1600 1320">
+  <defs>
+    <style>
+      .title { font: bold 30px Arial; fill: #172b4d; }
+      .subtitle { font: 17px Arial; fill: #526579; }
+      .heading { font: bold 18px Arial; fill: #172b4d; }
+      .field { font: 14px Arial; fill: #40536b; }
+      .relation { font: bold 14px Arial; fill: #34495e; }
+      .table { stroke-width: 2; rx: 12; }
+      .line { stroke: #718096; stroke-width: 2.5; fill: none; }
+      .label-bg { fill: #f7f9fc; stroke: #cbd5e1; stroke-width: 1; rx: 5; }
+    </style>
+  </defs>
+
+  <rect width="1600" height="1320" fill="#f7f9fc"/>
+
+  <text x="800" y="48" text-anchor="middle" class="title">Diagramma Entity-Relationship - SOC Assistant</text>
+  <text x="800" y="78" text-anchor="middle" class="subtitle">Puntozero S.r.l.</text>
+
+  <!-- RELAZIONI DIRETTE CON EVENTI -->
+  <path d="M420 175 H1190" class="line"/>
+  <path d="M950 245 H1190" class="line"/>
+
+  <rect x="450" y="151" width="55" height="24" class="label-bg"/>
+  <text x="477" y="168" text-anchor="middle" class="relation">0..N</text>
+  <rect x="1115" y="151" width="55" height="24" class="label-bg"/>
+  <text x="1142" y="168" text-anchor="middle" class="relation">0..1</text>
+
+  <rect x="960" y="220" width="55" height="24" class="label-bg"/>
+  <text x="987" y="237" text-anchor="middle" class="relation">0..N</text>
+  <rect x="1115" y="220" width="55" height="24" class="label-bg"/>
+  <text x="1142" y="237" text-anchor="middle" class="relation">0..1</text>
+
+  <!-- RELAZIONI CON TABELLE ASSOCIATIVE -->
+  <!-- SECURITY_ALERT - ALERT_ASSETS -->
+  <path d="M240 420 V550" class="line"/>
+  <rect x="250" y="430" width="45" height="23" class="label-bg"/>
+  <text x="272" y="447" text-anchor="middle" class="relation">1</text>
+  <rect x="250" y="510" width="55" height="23" class="label-bg"/>
+  <text x="277" y="527" text-anchor="middle" class="relation">0..N</text>
+
+  <!-- ASSETS - ALERT_ASSETS -->
+  <path d="M700 380 V470 H440 V610 H420" class="line"/>
+  <rect x="650" y="390" width="45" height="23" class="label-bg"/>
+  <text x="672" y="407" text-anchor="middle" class="relation">1</text>
+  <rect x="445" y="575" width="55" height="23" class="label-bg"/>
+  <text x="472" y="592" text-anchor="middle" class="relation">0..N</text>
+
+  <!-- SECURITY_ALERT - ALERT_INDICATORI_COMPROMISSIONE -->
+  <path d="M420 350 H500 V520 H800 V550" class="line"/>
+  <rect x="430" y="355" width="45" height="23" class="label-bg"/>
+  <text x="452" y="372" text-anchor="middle" class="relation">1</text>
+  <rect x="750" y="520" width="55" height="23" class="label-bg"/>
+  <text x="777" y="537" text-anchor="middle" class="relation">0..N</text>
+
+  <!-- INDICATORI - ALERT_INDICATORI_COMPROMISSIONE -->
+  <path d="M800 900 V670" class="line"/>
+  <rect x="810" y="870" width="45" height="23" class="label-bg"/>
+  <text x="832" y="887" text-anchor="middle" class="relation">1</text>
+  <rect x="810" y="680" width="55" height="23" class="label-bg"/>
+  <text x="837" y="697" text-anchor="middle" class="relation">0..N</text>
+
+  <!-- INCIDENTI - ALERT_INCIDENTI -->
+  <path d="M1365 900 V670" class="line"/>
+  <rect x="1375" y="870" width="45" height="23" class="label-bg"/>
+  <text x="1397" y="887" text-anchor="middle" class="relation">1</text>
+  <rect x="1375" y="680" width="55" height="23" class="label-bg"/>
+  <text x="1402" y="697" text-anchor="middle" class="relation">0..N</text>
+
+  <!-- SECURITY_ALERT - ALERT_INCIDENTI -->
+  <path d="M60 390 H30 V780 H1190 V610" class="line"/>
+  <rect x="35" y="410" width="45" height="23" class="label-bg"/>
+  <text x="57" y="427" text-anchor="middle" class="relation">1</text>
+  <rect x="1115" y="740" width="55" height="23" class="label-bg"/>
+  <text x="1142" y="757" text-anchor="middle" class="relation">0..N</text>
+
+  <!-- TABELLA SECURITY_ALERT -->
+  <rect x="60" y="120" width="360" height="300" class="table" fill="#dceafe" stroke="#4785c5"/>
+  <path d="M60 175 H420" stroke="#4785c5" stroke-width="2"/>
+  <text x="240" y="157" text-anchor="middle" class="heading">security_alert</text>
+  <text x="80" y="202" class="field">PK  id</text>
+  <text x="80" y="228" class="field">UK  alert_code</text>
+  <text x="80" y="254" class="field">title</text>
+  <text x="80" y="280" class="field">description</text>
+  <text x="80" y="306" class="field">severity</text>
+  <text x="80" y="332" class="field">status</text>
+  <text x="80" y="358" class="field">source</text>
+  <text x="80" y="384" class="field">created_at</text>
+  <text x="80" y="410" class="field">updated_at</text>
+
+  <!-- TABELLA ASSETS -->
+  <rect x="620" y="120" width="330" height="260" class="table" fill="#d9f3e7" stroke="#32966b"/>
+  <path d="M620 175 H950" stroke="#32966b" stroke-width="2"/>
+  <text x="785" y="157" text-anchor="middle" class="heading">assets</text>
+  <text x="640" y="202" class="field">PK  id</text>
+  <text x="640" y="228" class="field">UK  hostname</text>
+  <text x="640" y="254" class="field">ip_address</text>
+  <text x="640" y="280" class="field">operating_system</text>
+  <text x="640" y="306" class="field">criticality</text>
+  <text x="640" y="332" class="field">environment</text>
+  <text x="640" y="358" class="field">created_at</text>
+
+  <!-- TABELLA EVENTI SICUREZZA -->
+  <rect x="1190" y="120" width="350" height="260" class="table" fill="#fff0d5" stroke="#d69a35"/>
+  <path d="M1190 175 H1540" stroke="#d69a35" stroke-width="2"/>
+  <text x="1365" y="157" text-anchor="middle" class="heading">eventi_sicurezza</text>
+  <text x="1210" y="202" class="field">PK  id</text>
+  <text x="1210" y="228" class="field">FK  alert_id</text>
+  <text x="1210" y="254" class="field">FK  asset_id</text>
+  <text x="1210" y="280" class="field">event_type</text>
+  <text x="1210" y="306" class="field">source</text>
+  <text x="1210" y="332" class="field">event_time</text>
+  <text x="1210" y="358" class="field">details</text>
+
+  <!-- TABELLA ALERT_ASSETS -->
+  <rect x="60" y="550" width="360" height="120" class="table" fill="#e7edf3" stroke="#71859b"/>
+  <path d="M60 605 H420" stroke="#71859b" stroke-width="2"/>
+  <text x="240" y="587" text-anchor="middle" class="heading">alert_assets</text>
+  <text x="80" y="632" class="field">PK, FK  alert_id</text>
+  <text x="80" y="657" class="field">PK, FK  asset_id</text>
+
+  <!-- TABELLA ALERT INDICATORI -->
+  <rect x="620" y="550" width="360" height="120" class="table" fill="#e7edf3" stroke="#71859b"/>
+  <path d="M620 605 H980" stroke="#71859b" stroke-width="2"/>
+  <text x="800" y="587" text-anchor="middle" class="heading">alert_indicatori_compromissione</text>
+  <text x="640" y="632" class="field">PK, FK  alert_id</text>
+  <text x="640" y="657" class="field">PK, FK  ioc_id</text>
+
+  <!-- TABELLA ALERT INCIDENTI -->
+  <rect x="1190" y="550" width="350" height="120" class="table" fill="#e7edf3" stroke="#71859b"/>
+  <path d="M1190 605 H1540" stroke="#71859b" stroke-width="2"/>
+  <text x="1365" y="587" text-anchor="middle" class="heading">alert_incidenti</text>
+  <text x="1210" y="632" class="field">PK, FK  incident_id</text>
+  <text x="1210" y="657" class="field">PK, FK  alert_id</text>
+
+  <!-- TABELLA INDICATORI DI COMPROMISSIONE -->
+  <rect x="620" y="900" width="360" height="290" class="table" fill="#eee5ff" stroke="#9065c5"/>
+  <path d="M620 955 H980" stroke="#9065c5" stroke-width="2"/>
+  <text x="800" y="937" text-anchor="middle" class="heading">indicatori_compromissione</text>
+  <text x="640" y="982" class="field">PK  id</text>
+  <text x="640" y="1008" class="field">ioc_type</text>
+  <text x="640" y="1034" class="field">UK  ioc_value</text>
+  <text x="640" y="1060" class="field">reputation</text>
+  <text x="640" y="1086" class="field">description</text>
+  <text x="640" y="1112" class="field">source</text>
+  <text x="640" y="1138" class="field">first_seen</text>
+  <text x="640" y="1164" class="field">last_seen</text>
+
+  <!-- TABELLA INCIDENTI -->
+  <rect x="1190" y="900" width="350" height="320" class="table" fill="#dceafe" stroke="#4785c5"/>
+  <path d="M1190 955 H1540" stroke="#4785c5" stroke-width="2"/>
+  <text x="1365" y="937" text-anchor="middle" class="heading">incidenti_sicurezza</text>
+  <text x="1210" y="982" class="field">PK  id</text>
+  <text x="1210" y="1008" class="field">UK  incident_code</text>
+  <text x="1210" y="1034" class="field">title</text>
+  <text x="1210" y="1060" class="field">description</text>
+  <text x="1210" y="1086" class="field">severity</text>
+  <text x="1210" y="1112" class="field">status</text>
+  <text x="1210" y="1138" class="field">resolution</text>
+  <text x="1210" y="1164" class="field">created_at</text>
+  <text x="1210" y="1190" class="field">updated_at</text>
+
+  <!-- LEGENDA -->
+  <rect x="60" y="1230" width="1480" height="65" rx="12" fill="#e7edf3" stroke="#71859b" stroke-width="2"/>
+  <text x="85" y="1268" class="field">PK = Primary Key</text>
+  <text x="310" y="1268" class="field">FK = Foreign Key</text>
+  <text x="535" y="1268" class="field">UK = Unique Key</text>
+  <text x="760" y="1268" class="field">0..1 = Zero oppure uno</text>
+  <text x="1040" y="1268" class="field">0..N = Zero oppure molti</text>
+  <text x="1300" y="1268" class="field">Tabelle associative</text>
+</svg>

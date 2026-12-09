@@ -1,0 +1,53 @@
+
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="850" viewBox="0 0 1200 850">
+  <defs>
+    <marker id="inheritance" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto">
+      <path d="M1 1 L10 6 L1 11 Z" fill="#f7f9fc" stroke="#526579" stroke-width="1.5"/>
+    </marker>
+    <style>
+      .title { font: bold 30px Arial; fill: #172b4d; }
+      .subtitle { font: 17px Arial; fill: #526579; }
+      .heading { font: bold 19px Arial; fill: #172b4d; }
+      .label { font: bold 17px Arial; fill: #172b4d; }
+      .small { font: 14px Arial; fill: #40536b; }
+      .code { font: 15px Consolas, monospace; fill: #40536b; }
+      .box { stroke-width: 2; rx: 14; }
+      .separator { stroke: #a7b5c4; stroke-width: 1.5; }
+      .inheritance { stroke: #526579; stroke-width: 2.5; fill: none; marker-end: url(#inheritance); }
+    </style>
+  </defs>
+
+  <rect width="1200" height="850" fill="#f7f9fc"/>
+
+  <text x="600" y="48" text-anchor="middle" class="title">Diagramma delle classi – SOC Assistant</text>
+  <text x="600" y="78" text-anchor="middle" class="subtitle">Puntozero S.r.l.</text>
+
+  <!-- Classe astratta -->
+  <rect x="350" y="145" width="500" height="180" class="box" fill="#eee5ff" stroke="#9065c5"/>
+  <text x="600" y="180" text-anchor="middle" class="small" font-style="italic">&lt;&lt;abstract&gt;&gt;</text>
+  <text x="600" y="211" text-anchor="middle" class="heading">LLMProvider</text>
+  <line x1="350" y1="230" x2="850" y2="230" class="separator"/>
+  <text x="375" y="265" class="code">Nessun attributo</text>
+  <line x1="350" y1="280" x2="850" y2="280" class="separator"/>
+  <text x="375" y="307" class="code">+ chat(messaggi, strumenti)* : dict</text>
+
+  <!-- Relazione di ereditarietà -->
+  <path d="M600 470 V345" class="inheritance"/>
+  <text x="625" y="410" class="small">Ereditarietà</text>
+
+  <!-- Classe concreta -->
+  <rect x="350" y="470" width="500" height="260" class="box" fill="#dceafe" stroke="#4785c5"/>
+  <text x="600" y="507" text-anchor="middle" class="heading">OllamaProvider</text>
+  <line x1="350" y1="525" x2="850" y2="525" class="separator"/>
+
+  <text x="375" y="558" class="code">+ modello : str</text>
+  <text x="375" y="585" class="code">+ client : httpx.Client</text>
+
+  <line x1="350" y1="605" x2="850" y2="605" class="separator"/>
+
+  <text x="375" y="638" class="code">+ OllamaProvider(modello, indirizzo, timeout)</text>
+  <text x="375" y="668" class="code">+ chat(messaggi, strumenti) : dict</text>
+  <text x="375" y="698" class="code">+ close() : None</text>
+
+  <text x="600" y="800" text-anchor="middle" class="small">Struttura delle classi del modulo agent/llm_provider.py</text>
+</svg>
