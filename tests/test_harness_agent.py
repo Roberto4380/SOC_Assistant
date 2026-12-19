@@ -28,8 +28,10 @@ class TestCicloAgente(unittest.TestCase):
                 esegui_agente(
                     sessione=None,
                     provider=provider,
-                    strumenti_ollama=[]
+                    strumenti_ollama=[],
+                    richiesta_analista="Analizza la segnalazione ALERT-001."
                 )
+
             )
 
         richieste_modello = [
@@ -219,7 +221,7 @@ class TestCicloAgente(unittest.TestCase):
 
         messaggi = [
             {"role": "system", "content": "Istruzioni di prova."},
-            {"role": "user", "content": "Analizza la segnalazione."}
+            {"role": "user", "content": "Analizza la segnalazione ALERT-001."}
         ]
 
         risposta_con_tool = {

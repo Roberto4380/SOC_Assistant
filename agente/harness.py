@@ -129,18 +129,70 @@ def verifica_richiesta_modifica(richiesta, nome_strumento):
 
     return True
 
-
 def determina_strumenti_richiesti(richiesta):
     """Individua gli strumenti necessari in base alla richiesta."""
 
-    strumenti_richiesti = set(STRUMENTI_LETTURA_RICHIESTI)
+    strumenti_richiesti = set()
+    richiesta_lower = richiesta.lower()
 
-    for nome_strumento in STRUMENTI_CONFERMA:
-        if verifica_richiesta_modifica(richiesta, nome_strumento):
-            strumenti_richiesti.add(nome_strumento)
+    # Ricerca degli indicatori di compromissione.
+    richiesta_ioc = bool(
+        re.search(
+            r"\b(ioc|indicatore di compromissione|"
+            r"indicatori di compromissione)\b",
+            richiesta_lower
+        )
+    )
+
+    if richiesta_ioc:
+        strumenti_richiesti.add("cerca_ioc")
+
+    # Analisi di una segnalazione e dei relativi eventi.
+    codice_segnalazione = re.search(
+        r"\bALERT-\d+\b",
+        richiesta,
+        re.IGNORECASE
+    )
+
+    if codice_segnalazione:
+        strumenti_richiesti.update(STRUMENTI_LETTURA_RICHIESTI)
+
+    # Creazione di un incidente richiesta esplicitamente.
+    if verifica_richiesta_modifica(
+        richiesta,
+        "crea_incidente_sicurezza"
+    ):
+        strumenti_richiesti.add("crea_incidente_sicurezza")
+
+    # Aggiornamento: occorrono intenzione, codice e stato valido.
+    if verifica_richiesta_modifica(
+        richiesta,
+        "aggiorna_stato_incidente"
+    ):
+        codice_incidente_presente = bool(
+            re.search(
+                r"\bINC-\d{4}-[A-Z0-9-]+\b",
+                richiesta,
+                re.IGNORECASE
+            )
+        )
+
+        stati_validi = (
+            "open",
+            "investigating",
+            "resolved",
+            "closed"
+        )
+
+        stato_presente = any(
+            re.search(rf"\b{stato}\b", richiesta_lower)
+            for stato in stati_validi
+        )
+
+        if codice_incidente_presente and stato_presente:
+            strumenti_richiesti.add("aggiorna_stato_incidente")
 
     return strumenti_richiesti
-
 
 def estrai_eventi(risultato):
     """Estrae gli eventi dai risultati restituiti dal server MCP."""
@@ -290,7 +342,7 @@ def verifica_risultato_modifica(nome_strumento, contenuto, parametri=None):
     return False
 
 
-def prepara_messaggi():
+def prepara_messaggi(richiesta_analista):
     """Prepara le istruzioni e la richiesta iniziale per Leo."""
 
     return [
@@ -354,34 +406,36 @@ def prepara_messaggi():
                 "19. Non dichiarare completata un'operazione senza conferma "
                 "positiva dello strumento MCP.\n\n"
 
-                "IDENTITÀ€:\n"
+                "IDENTITÀ:\n"
                 "Sei Leo, un assistente virtuale collaborativo e affidabile. "
                 "Affianchi l'analista SOC senza sostituirlo nelle decisioni."
             )
         },
         {
             "role": "user",
-            "content": (
-                "Analizza la segnalazione ALERT-001 e aggiorna lo stato "
-                "dell'incidente INC-2026-TEST03 portandolo a investigating.\n\n"
-                "Prima recupera la segnalazione, analizza gli eventi "
-                "associati e recupera le informazioni della risorsa coinvolta.\n\n"
-                "Utilizza esclusivamente i dati verificati. "
-                "Aggiorna esclusivamente lo stato dell'incidente indicato, "
-                "senza modificarne gli altri campi.\n"
-                "Non creare nuovi incidenti. "
-                "Non dichiarare completata l'operazione senza aver ricevuto "
-                "la conferma dello strumento MCP."
-            )
+            "content": richiesta_analista
         }
     ]
 
-
-async def esegui_agente(sessione, provider, strumenti_ollama):
+async def esegui_agente(
+    sessione,
+    provider,
+    strumenti_ollama,
+    richiesta_analista=None
+):
     """Gestisce il ciclo dell'agente fino al completamento o al limite previsto."""
 
-    messaggi = prepara_messaggi()
-    richiesta_analista = messaggi[-1]["content"]
+    messaggi = prepara_messaggi(richiesta_analista or "")
+
+    if not richiesta_analista:
+        richiesta_analista = next(
+            (
+                messaggio.get("content", "")
+                for messaggio in reversed(messaggi)
+                if messaggio.get("role") == "user"
+            ),
+            ""
+        )
 
     strumenti_richiesti = determina_strumenti_richiesti(
         richiesta_analista
@@ -440,6 +494,31 @@ async def esegui_agente(sessione, provider, strumenti_ollama):
             if strumento["function"]["name"] not in strumenti_eseguiti
         ]
 
+        if codice_segnalazione:
+            ordine_strumenti_lettura = (
+                "recupera_segnalazione_sicurezza",
+                "analizza_eventi_sicurezza",
+                "recupera_informazioni_risorsa"
+            )
+
+            prossimo_strumento = next(
+                (
+                    nome
+                    for nome in ordine_strumenti_lettura
+                    if nome in strumenti_richiesti
+                    and nome not in strumenti_eseguiti
+                    and nome in strumenti_disponibili
+                ),
+                None
+            )
+
+            if prossimo_strumento:
+                strumenti_da_proporre = [
+                    strumento
+                    for strumento in strumenti_da_proporre
+                    if strumento["function"]["name"] == prossimo_strumento
+                ]
+
         registra_evento(
             "richiesta_modello",
             {
@@ -465,6 +544,32 @@ async def esegui_agente(sessione, provider, strumenti_ollama):
 
         messaggio = risposta["message"]
         chiamate = messaggio.get("tool_calls", [])
+
+        if (
+            not chiamate
+            and not segnalazione_non_trovata
+            and codice_segnalazione
+            and "recupera_informazioni_risorsa" in strumenti_richiesti
+            and "recupera_informazioni_risorsa" not in strumenti_eseguiti
+            and hostnames_trovati
+            and "recupera_informazioni_risorsa" in strumenti_disponibili
+        ):
+            hostname_verificato = sorted(hostnames_trovati)[0]
+
+            chiamate = [{
+                "function": {
+                    "name": "recupera_informazioni_risorsa",
+                    "arguments": {
+                        "hostname": hostname_verificato
+                    }
+                }
+            }]
+
+            print(
+                "\nRecupero automatico della risorsa "
+                "utilizzando l'hostname verificato: "
+                f"{hostname_verificato}"
+            )
 
         registra_evento(
             "risposta_modello",
@@ -1245,11 +1350,25 @@ async def verifica_connessione_mcp():
                 print("\nConnessione al server MCP riuscita.")
                 print(f"Strumenti disponibili: {len(strumenti_ollama)}")
 
-                await esegui_agente(
-                    sessione,
-                    provider,
-                    strumenti_ollama
-                )
+                print("\nLeo è pronto.")
+                print("Inserisci la tua richiesta oppure scrivi 'esci' per terminare.")
+
+                while True:
+                    richiesta_analista = input("\nTu: ").strip()
+
+                    if not richiesta_analista:
+                        continue
+
+                    if richiesta_analista.lower() in {"esci", "exit", "quit"}:
+                        print("\nChiusura di SOC Assistant.")
+                        break
+
+                    await esegui_agente(
+                        sessione,
+                        provider,
+                        strumenti_ollama,
+                        richiesta_analista
+                    )
 
     finally:
         provider.close()
