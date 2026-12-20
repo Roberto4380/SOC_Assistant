@@ -138,7 +138,7 @@ def determina_strumenti_richiesti(richiesta):
     # Ricerca degli indicatori di compromissione.
     richiesta_ioc = bool(
         re.search(
-            r"\b(ioc|indicatore di compromissione|"
+            r"\b(ioc|indicatore|indicatori|indicatore di compromissione|"
             r"indicatori di compromissione)\b",
             richiesta_lower
         )
@@ -156,6 +156,23 @@ def determina_strumenti_richiesti(richiesta):
 
     if codice_segnalazione:
         strumenti_richiesti.update(STRUMENTI_LETTURA_RICHIESTI)
+    
+    # per aggiornamento di un incidente è sufficiente recuperare la segnalazione, senza analizzare eventi e risorsa
+
+    if verifica_richiesta_modifica(
+        richiesta,
+        "aggiorna_stato_incidente"
+    ):
+        strumenti_richiesti.discard("analizza_eventi_sicurezza")
+        strumenti_richiesti.discard("recupera_informazioni_risorsa")
+
+    # richieste di creazione incidente non è necessario recuperare le informazioni della risorsa
+
+    if verifica_richiesta_modifica(
+        richiesta,
+        "crea_incidente_sicurezza"
+    ):
+        strumenti_richiesti.discard("recupera_informazioni_risorsa")
 
     # Creazione di un incidente richiesta esplicitamente.
     if verifica_richiesta_modifica(
@@ -404,7 +421,12 @@ def prepara_messaggi(richiesta_analista):
                 "18. Non dichiarare che lo stato dell'incidente è rimasto invariato "
                 "se è stato proprio lo stato a essere aggiornato.\n"
                 "19. Non dichiarare completata un'operazione senza conferma "
-                "positiva dello strumento MCP.\n\n"
+                "positiva dello strumento MCP.\n"
+                "20. Se l'analista chiede di aggiornare lo stato di un incidente "
+                "ma non specifica il codice dell'incidente o il nuovo stato, "
+                "chiedi esclusivamente le informazioni mancanti. "
+                "Non chiamare strumenti, non simulare aggiornamenti e non chiedere "
+                "l'autorizzazione finché entrambi i dati non sono disponibili.\n\n"
 
                 "IDENTITÀ:\n"
                 "Sei Leo, un assistente virtuale collaborativo e affidabile. "
@@ -587,8 +609,12 @@ async def esegui_agente(
 
         if not chiamate:
             if segnalazione_non_trovata:
-                contenuto_finale = messaggio.get("content") or (
-                    "La segnalazione non è presente nel database."
+                contenuto_finale = (
+                    f"La segnalazione {codice_segnalazione} "
+                    "non è presente nel database. "
+                    "L'analisi è stata interrotta. "
+                    "Non sono stati recuperati né verificati eventi "
+                    "o informazioni sulla risorsa associata."
                 )
 
                 print("\nRisposta finale di Leo:")
@@ -960,9 +986,16 @@ async def esegui_agente(
                                         ):
                                             strumenti_eseguiti.add(nome_strumento)
                                         else:
+                                            segnalazione_non_trovata = True
+                                            strumenti_eseguiti.add(nome_strumento)
                                             contenuto_risultato = (
-                                                "Errore: il risultato non conferma "
-                                                "il recupero della segnalazione richiesta."
+                                                f"La segnalazione "
+                                                f"{codice_segnalazione} "
+                                                "non è stata trovata o non è stato "
+                                                "possibile verificarne il recupero. "
+                                                "Interrompi l'analisi: non chiamare "
+                                                "altri strumenti e non inventare "
+                                                "eventi o informazioni sulla risorsa."
                                             )
 
                                     if nome_strumento == "analizza_eventi_sicurezza":
