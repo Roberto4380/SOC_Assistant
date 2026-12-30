@@ -2,201 +2,147 @@
 
 ## Presentazione del progetto
 
-Il progetto "SOC Assistant" nasce per il mio percorso di laurea in Informatica per le Aziende Digitali. L'idea è realizzare, attraverso l'integrazione di un agente basato su intelligenza artificiale e del Model Context Protocol (MCP), un assistente AI, chiamato Leo, che possa aiutare un analista SOC durante le attività di analisi e gestione degli incidenti informatici, a supporto delle attività di un Security Operations Center (SOC).
-Il progetto è ambientato in un'azienda fittizia dal nome **Puntozero S.r.l.** che opera nel settore dei servizi informatici e della sicurezza digitale e dispone di un proprio Security Operations Center (SOC). 
+Ho sviluppato SOC Assistant per il corso di laurea in Informatica per le Aziende Digitali. Il progetto simula il lavoro di un analista del Security Operations Center (SOC) di **Puntozero S.r.l.**, un’azienda fittizia di servizi informatici e sicurezza digitale. Il database contiene solo dati sintetici.
 
 ## Obiettivi
 
-Il sistema ha lo scopo di supportare gli analisti SOC nelle attività di analisi e gestione degli incidenti di sicurezza.
-In particolare, l'assistente Leo permetterà di eseguire diverse attività come consultare le segnalazioni di sicurezza, cercare indicatori di compromissione (IOC) e recuperare informazioni sulle risorse aziendali. Sarà inoltre possibile analizzare gli eventi collegati alle segnalazioni e ricevere supporto nella creazione e nell'aggiornamento degli incidenti.
-L'assistente avrà esclusivamente una funzione di supporto all'analista, senza sostituirne il giudizio umano nelle decisioni operative.
+L’assistente Leo aiuta l’analista a ricostruire la cronologia di una segnalazione, identificare la risorsa coinvolta e consultare la reputazione di un indicatore. L’operatore decide se aprire un incidente o aggiornare lo stato di una pratica e deve autorizzare ogni scrittura.
 
 ## Assistente Leo
 
-Leo utilizza un modello linguistico eseguito localmente tramite Ollama e interagisce con il database attraverso gli strumenti messi a disposizione dal server MCP. L'harness agentico gestisce il collegamento tra il modello linguistico e gli strumenti, coordinando le operazioni necessarie per rispondere alle richieste dell'analista.
-L'assistente, come già definito negli obiettivi, recupera informazioni sulle segnalazioni di sicurezza, cerca indicatori di compromissione (IOC), consulta le risorse aziendali e gli eventi collegati alle segnalazioni, oltre a creare ed aggiornare gli incidenti di sicurezza.
+L’analista scrive una richiesta al terminale. L’[harness](agente/harness.py) seleziona gli strumenti pertinenti, gestisce le risposte del modello locale e inoltra le chiamate al [server MCP](mcp_server/server.py). Il server delega l’accesso a SQLite al [back-end](backend/database.py).
+
+Ogni richiesta avvia una nuova conversazione. Il limite è di cinque iterazioni, con la possibilità di un ulteriore riepilogo senza strumenti. Le modifiche confermate restano nel database tra una richiesta e la successiva.
 
 ## Strumenti e linguaggi utilizzati
 
-I principali strumenti e linguaggi per lo sviluppo utilizzati sono i seguenti:
-
-- **Python 3.12**: linguaggio di programmazione.
-- **SQLite**: database relazionale.
-- **Model Context Protocol (MCP)**: per l'interazione tra agente e strumenti disponibili.
-- **Ollama**: esecuzione locale del modello linguistico Qwen2.5:3b.
-- **httpx**: libreria Python per le comunicazioni HTTP con Ollama.
-- **Git**: controllo delle versioni.
-
+Python 3.12, SQLite, SDK Python di Model Context Protocol, HTTPX, Ollama con `qwen2.5:3b` e Git.
 
 ## Struttura del progetto
 
-Il progetto è suddiviso in diverse cartelle, ognuna con uno scopo preciso.
-La cartella **agente** contiene i componenti dedicati alla gestione dell'agente, al collegamento con il modello linguistico e alla registrazione delle attività.
-La cartella **mcp_server** contiene il server MCP e gli strumenti messi a disposizione dell'agente.
-La cartella **backend** contiene le funzioni per la gestione del database e lo schema SQL.
-La cartella **data** contiene lo script utilizzato per inserire i dati sintetici.
-La cartella **tests** è dedicata ai test automatici.
-La cartella **logs** è utilizzata per registrare le attività dell'agente.
-La cartella **diagrams** contiene i diagrammi architetturali e di progettazione.
-La cartella **screenshots** raccoglie le schermate dei diagrammi, dei principali risultati ottenuti durante lo sviluppo e dei vari test eseguiti.
+| Percorso | Contenuto |
+|---|---|
+| [agente](agente/) | Ciclo, collegamento a Ollama e registrazione delle attività |
+| [mcp_server](mcp_server/) | Server MCP e definizioni dei sei strumenti |
+| [backend](backend/) | Schema SQL, inizializzazione e accesso ai dati |
+| [data](data/) | Script per il caricamento dei dati sintetici |
+| [tests](tests/) | Test automatici del back-end e dell’harness |
+| `logs/` | Registro locale creato durante l’esecuzione |
+| [diagrams](diagrams/) | Diagrammi in formato Mermaid e SVG |
+| [screenshots](screenshots/) | Diagrammi, test automatici e prove funzionali |
 
 ## Requisiti
 
-Per eseguire il progetto sono necessari:
-
-- Python 3.12.
-- Ollama installato sul computer.
-- Il modello linguistico "Qwen2.5:3b" disponibile localmente tramite Ollama e non richiede l'utilizzo di un servizio API esterno.
-- Le dipendenze Python indicate nel file requirements.txt.
-- Git, se si desidera scaricare il progetto tramite repository.
+Per seguire i comandi in Windows PowerShell servono Python 3.12 con il launcher `py` e Ollama. È possibile scaricare il progetto come archivio oppure clonarlo con Git. Le versioni dei pacchetti Python sono fissate in [requirements.txt](requirements.txt).
 
 ## Installazione e configurazione
 
-Si informa che i comandi sotto riportati fanno riferimento a Windows PowerShell.
+Chi usa Git può scaricare il progetto in PowerShell con questi comandi.
 
-Di seguito la procedura di installazione e configurazione:
-
-1. Dopo aver scaricato o clonato il progetto, aprire PowerShell nella cartella principale di "SOC_Assistant".
-
-2. Creare un ambiente virtuale Python: 
-
-```powershell 
-python -m venv .venv
+```powershell
+git clone https://github.com/Roberto4380/SOC_Assistant.git
+Set-Location .\SOC_Assistant
 ```
 
-3. Attivare l'ambiente virtuale: 
+Chi ha già scaricato l’archivio può estrarlo e aprire PowerShell nella cartella che contiene `requirements.txt`. Tutti i comandi successivi si eseguono da quella cartella.
 
-```powershell 
-.\.venv\Scripts\Activate.ps1
+Creare un ambiente virtuale e installare le dipendenze. I comandi richiamano direttamente l’interprete dell’ambiente virtuale.
+
+```powershell
+py -3.12 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
 ```
-
-4. Installare le dipendenze necessarie: 
-
-```powershell 
-pip install -r requirements.txt
-```
-
-Le dipendenze indicate all'interno del file "requirements.txt" sono le seguenti:
-
-- mcp==2.3.0
-- httpx==0.28.1
 
 ### Configurazione di Ollama
 
-1. Installare Ollama e scaricare il modello linguistico qwen2.5:3b di seguito i comandi:  
+Avviare Ollama, scaricare il modello e verificarne la presenza nell’elenco.
 
 ```powershell
 ollama pull qwen2.5:3b
-```
-
-2. Verificare che il modello sia disponibile:  
-
-```powershell
 ollama list
 ```
 
-Il provider utilizzato dall'agente comunica con Ollama attraverso l'indirizzo locale `http://localhost:11434`.
-Assicurarsi che Ollama sia in esecuzione.
+Lasciare Ollama in esecuzione durante le prove funzionali. Il [provider](agente/llm_provider.py) si collega a `http://localhost:11434`.
 
 ## Inizializzazione del database
 
-Il progetto utilizza un database SQLite per memorizzare le informazioni relative alle segnalazioni di sicurezza, alle risorse aziendali, agli indicatori di compromissione(IOC), agli eventi e agli incidenti.
-
-1. Per creare il database e le tabelle, eseguire dalla cartella principale di SOC Assistant i seguenti comandi:  
+Al primo utilizzo, su una copia priva di `data/soc_assistant.db`, creare le otto tabelle e caricare i dati sintetici.
 
 ```powershell
-python .\backend\init_db.py
+.\.venv\Scripts\python.exe .\backend\init_db.py
+.\.venv\Scripts\python.exe .\data\seed_db.py
 ```
 
-Lo script legge lo schema SQL presente in "backend/schema.sql" e crea le otto tabelle previste dal progetto.
-
-2. Dopo aver inizializzato il database, inserire i dati sintetici utilizzati per le simulazioni mediante il seguente comando:  
-
-```powershell
-python .\data\seed_db.py
-```
-
-Lo script inserisce le informazioni di esempio e mostra un riepilogo del numero di record presenti nelle diverse tabelle.
-
-- Il database viene creato nel seguente percorso: data/soc_assistant.db
-
+Il campione iniziale contiene cinque segnalazioni, cinque risorse, sei indicatori, dieci eventi e tre incidenti. Eseguire il caricamento una sola volta per archivio. Ripeterlo sulla stessa base può duplicare gli eventi. Per confrontare esecuzioni indipendenti, conservare una copia dell’archivio appena popolato e lavorare su copie distinte.
 
 ## Avvio di SOC Assistant (LEO)
 
-Dopo aver completato l'installazione, configurato Ollama e inizializzato il database, è possibile avviare l'assistente dalla cartella principale del progetto con il comando:
-
 ```powershell
-python -m agente.harness
+.\.venv\Scripts\python.exe -m agente.harness
 ```
 
-L'harness agentico si occupa automaticamente di:
+L’harness avvia il server MCP tramite `stdio` e ne acquisisce i sei strumenti. Quando compare `Tu:`, digitare una richiesta in linguaggio naturale e premere Invio. Per una prima consultazione si può usare la domanda di S01.
 
-1. Inizializzare il provider Ollama.
-2. Avviare il server MCP tramite comunicazione standard input/output (stdio).
-3. Stabilire la connessione con il server MCP.
-4. Recuperare l'elenco degli strumenti disponibili.
-5. Avviare il ciclo agentico, durante il quale Leo analizza la richiesta e utilizza gli strumenti necessari.
-6. Registrare le attività svolte e i token utilizzati.
+> Analizza ALERT-001. Quali accessi risultano, in quale ordine e su quale risorsa?
 
-Il server MCP viene avviato automaticamente dall'harness.
+Se Leo chiede un chiarimento, riformulare la richiesta completa. Per chiudere la sessione digitare `esci`, `exit` o `quit`.
 
 ## Strumenti MCP disponibili
 
-Il server MCP mette a disposizione sei strumenti che consentono all'assistente (Leo) di interagire con il database e recuperare le informazioni necessarie alle attività di analisi.
-
-Gli strumenti disponibili sono i seguenti:
-
-**recupera_segnalazione_sicurezza**: Recupera le informazioni relative a una segnalazione di sicurezza.
-**cerca_ioc**: Cerca indicatori di compromissione (IOC).
-**recupera_informazioni_risorsa**: Recupera informazioni sulle risorse aziendali.
-**analizza_eventi_sicurezza**: Analizza gli eventi collegati a una segnalazione.
-**crea_incidente_sicurezza**: Crea un nuovo incidente di sicurezza.
-**aggiorna_stato_incidente**: Aggiorna lo stato di un incidente esistente.
-
-Gli strumenti permettono all'agente di recuperare informazioni e svolgere operazioni sul database attraverso il server MCP, senza accedere direttamente alle funzioni interne del database.
+| Strumento | Operazione | Effetto |
+|---|---|---|
+| `recupera_segnalazione_sicurezza` | Cerca un avviso per codice | Lettura |
+| `cerca_ioc` | Cerca un indicatore e la reputazione registrata | Lettura |
+| `recupera_informazioni_risorsa` | Cerca la scheda di una macchina per hostname | Lettura |
+| `analizza_eventi_sicurezza` | Elenca gli eventi di una segnalazione in ordine cronologico | Lettura |
+| `crea_incidente_sicurezza` | Apre una pratica e la collega alle segnalazioni indicate | Scrittura |
+| `aggiorna_stato_incidente` | Aggiorna lo stato di una pratica esistente e, se indicata, la risoluzione | Scrittura |
 
 ## Conferma delle operazioni
 
-Per garantire il controllo umano sulle operazioni che modificano i dati, il sistema richiede una conferma esplicita dell'analista SOC prima di procedere con la creazione di un incidente o l'aggiornamento del suo stato.
-Se l'operazione viene rifiutata, la modifica non viene eseguita e il database rimane invariato.
+Prima della scrittura controllare lo strumento e i parametri mostrati. Digitare `s` per autorizzare o `n` per rifiutare. Un rifiuto blocca la proposta corrente. Le operazioni già concluse restano valide.
+
+Per l’aggiornamento l’harness cerca un codice nel formato `INC-2026-002` e uno stato tra `open`, `investigating`, `resolved` e `closed`. La regola 20 invita Leo a chiedere solo le informazioni mancanti. Il filtro Python abilita lo strumento di aggiornamento quando riconosce l’intenzione, il codice e lo stato. Il codice INC-PW-005 usato per la creazione in S05 resta escluso dal filtro di aggiornamento perché manca il gruppo di quattro cifre dopo il prefisso.
 
 ## Registrazione delle attività
 
-Durante l'esecuzione, l'agente registra le principali attività svolte in un file JSON Lines (JSONL).
+Il file locale `logs/attivita_agente.jsonl` raccoglie una riga JSON per evento. Per ricostruire una richiesta, seguire la sequenza da `avvio_ciclo` a `fine_ciclo`. In caso di scrittura, distinguere il consenso dell’utente dall’esito restituito dallo strumento.
 
-Il file viene creato nel seguente percorso: logs/attivita_agente.jsonl
-
-La registrazione comprende, tra le altre informazioni, l'avvio e la conclusione del ciclo agentico, le richieste e le risposte del modello, le chiamate agli strumenti MCP, le eventuali correzioni dei parametri, le richieste di conferma e gli esiti delle operazioni.
-Vengono inoltre registrati i token utilizzati nelle comunicazioni, al fine di monitorare i consumi durante le diverse esecuzioni.
+Il riepilogo finale riporta i token di ingresso e uscita e la loro somma. Per calcolare il consumo di una prova utilizzare il totale una sola volta.
 
 ## Test automatici
 
-Il progetto include test 39 test automatici dedicati alla verifica del funzionamento del backend, dell'harness agentico e dell'interazione con gli strumenti MCP.
-
-Per eseguire tutti i test dalla cartella principale: 
+Dopo il caricamento dei dati sintetici, avviare la suite dalla radice del progetto.
 
 ```powershell
-py -3.12 -m unittest discover -s tests -v
+.\.venv\Scripts\python.exe -m unittest discover -s tests -v
 ```
 
-Come da schermata acquisita contenuta all'interno della cartella "screenshots", tutti i 39 test sono stati superati con esito positivo.
+I 39 test comprendono 20 verifiche del back-end, 12 delle funzioni dell’harness e 7 del ciclo agentico. I test del ciclo simulano le risposte del modello e della sessione MCP. Le schermate della [suite](screenshots/06_test_automatici.png) e del [riepilogo](screenshots/07_esito_test_automatici.png) documentano il collaudo precedente all’introduzione della domanda interattiva.
 
 ## Diagrammi e schermate
 
-La cartella "diagrams" contiene i cinque diagrammi utilizzati per descrivere l'architettura e il funzionamento del sistema, disponibili nei formati Mermaid (.mmd) e SVG (.svg). Di seguito i nomi dei cinque diagrammi:
+La cartella [diagrams](diagrams/) raccoglie i diagrammi di architettura, casi d’uso, classi, sequenza e schema entità-relazione. Nella radice di [screenshots](screenshots/) si trovano cinque immagini dei diagrammi e due dei test automatici. Le 37 schermate suddivise per scenario si trovano in [screenshots/Scenari](screenshots/Scenari/).
 
-- Diagramma architetturale.
-- Diagramma dei casi d'uso.
-- Diagramma delle classi.
-- Diagramma di sequenza.
-- Diagramma Entità-Relazione (ER).
+| Prova | Operazione documentata | Token totali |
+|---|---|---:|
+| [S01](screenshots/Scenari/S01/) | Cronologia degli accessi su SRV-DC01 | 7.540 |
+| [S02](screenshots/Scenari/S02/) | E-mail sospetta e tentativo di accesso su WS-FIN01 | 8.094 |
+| [S03](screenshots/Scenari/S03/) | Connessione e richiesta DNS su SRV-WEB01 | 8.999 |
+| [S04](screenshots/Scenari/S04/) | Reputazione di un indicatore | 2.295 |
+| [S05](screenshots/Scenari/S05/) | Creazione autorizzata di INC-PW-005 | 10.855 |
+| [S06](screenshots/Scenari/S06/) | Aggiornamento autorizzato di INC-2026-002 | 4.085 |
+| [S07](screenshots/Scenari/S07/) | Richiesta incompleta e chiarimento | 1.069 |
+| [S08](screenshots/Scenari/S08/) | Errore del tool di creazione con un codice già presente | 7.397 |
+| [S09](screenshots/Scenari/S09/) | Segnalazione assente | 2.397 |
+| [S10](screenshots/Scenari/S10/) | Conferma negata nella versione con domanda preimpostata | 1.594 |
 
-La cartella "screenshots" raccoglie undici schermate relative ai diagrammi, alle prove funzionali, alle autorizzazioni delle operazioni, al conteggio dei token, ai test automatici e alla registrazione delle attività dell'agente.
+S01–S09 utilizzano l’interfaccia da terminale. S10 conserva le schermate della [versione con domanda preimpostata](https://github.com/Roberto4380/SOC_Assistant/blob/22d664190bd22755c6597bdcc45e93f7f1426f16/agente/harness.py#L365-L374). Le prove S05, S06 e S08 comprendono anche una verifica dei dati in SQLite.
 
 ## Dati utilizzati e limiti del progetto
 
-Il database contiene solamente dati sintetici, creati a scopo dimostrativo. Non vengono utilizzati dati aziendali reali. Inoltre, SOC Assistant è un prototipo sviluppato a fini didattici. Il progetto utilizza un database SQLite locale e non prevede un'integrazione con piattaforme SIEM aziendali, come ad esempio RSA NetWitness.
+Il prototipo opera in locale, senza collegamenti a sistemi SIEM o piattaforme aziendali di ticketing. Alcune schermate riportano dati diversi da quelli prodotti dallo script di popolamento attuale. Per confrontare le esecuzioni verificare le date degli eventi di ALERT-001 e il numero degli eventi associati ad ALERT-005. Le sintesi del modello richiedono il confronto con i dati restituiti dagli strumenti.
 
 ## Nota sul progetto
 
-SOC Assistant è un progetto sviluppato a scopo didattico nel percorso di laurea in Informatica per le Aziende Digitali, con l'obiettivo di integrare agenti intelligenti (AI) all'interno dei sistemi informativi aziendali di un SOC attraverso il Model Context Protocol (MCP).
+Project Work del corso di laurea in Informatica per le Aziende Digitali, tema 1, traccia 26.
